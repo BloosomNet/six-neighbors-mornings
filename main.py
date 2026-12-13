@@ -8,13 +8,20 @@ LINE = (
 )
 
 
+def check(line: str) -> str:
+    """The gate takes one UTF-8 line of 1..200 chars, never blank."""
+    if "\n" in line or "\r" in line:
+        raise SystemExit("excuse must stay on one line")
+    if not 1 <= len(line) <= 200 or not line.strip():
+        raise SystemExit(f"line out of bounds: {len(line)} chars")
+    return line
+
+
 def main() -> None:
-    # Gate allows 1..200 chars; refuse anything outside before writing.
-    if not 1 <= len(LINE) <= 200 or not LINE.strip() or "\n" in LINE:
-        raise SystemExit(f"line out of bounds: {len(LINE)} chars")
+    line = check(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+        fh.write(line)
 
 
 if __name__ == "__main__":
